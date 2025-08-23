@@ -1,66 +1,39 @@
-'use client';
+"use client"
 
-// Toggle this to switch between normal and error page
-const SHOW_ERROR_PAGE = true; // ← Set to false to show normal page
-
-// Add this type declaration
-declare module 'react' {
-  interface HTMLAttributes<T> extends AriaAttributes, DOMAttributes<T> {
-    noNavbar?: boolean;
-  }
-}
-
-// Error Page Component (Completely isolated)
-function ErrorPage() {
-  return (
-    <div className="fixed inset-0 bg-gray-50 flex items-center justify-center p-4">
-      <div className="text-center max-w-md">
-        <div className="text-5xl mb-4">🌐</div>
-        <h1 className="text-xl font-normal mb-2">This site can't be reached</h1>
-        <p className="text-gray-600 mb-1">Check if there is a typo in the URL.</p>
-        <p className="text-gray-600 mb-4">If spelling is correct, contact the site owner.</p>
-        <div className="text-sm text-gray-400">ERR_CONNECTION_FAILED</div>
-      </div>
-    </div>
-  );
-}
-
-// Normal Page Imports (stay at top level)
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, Play, Pause } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { TestimonialSlider } from "@/components/testimonial-slider";
-import { Footer } from "@/components/footer";
-import { useState, useRef } from "react";
+import Link from "next/link"
+import Image from "next/image"
+import { ArrowRight, Play, Pause } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { TestimonialSlider } from "@/components/testimonial-slider"
+import { Footer } from "@/components/footer"
+import { useState, useRef } from "react"
 
 export default function Home() {
-  // Show error page if enabled
-  if (SHOW_ERROR_PAGE) {
-    return <ErrorPage />;
-  }
-
-  // Normal page state and handlers
-  const [isPlaying, setIsPlaying] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   const handlePlay = async () => {
     if (videoRef.current) {
       try {
+        // First ensure the video is unmuted (if needed)
         videoRef.current.muted = false;
+        
+        // Attempt to play
         await videoRef.current.play();
         setIsPlaying(true);
       } catch (err) {
         console.error("Error attempting to play:", err);
+        // Handle browsers that block autoplay
         videoRef.current.muted = true;
         await videoRef.current.play();
         setIsPlaying(true);
       }
     }
   };
-
+  
   const toggleVideo = async () => {
     if (!videoRef.current) return;
+  
     if (isPlaying) {
       videoRef.current.pause();
       setIsPlaying(false);

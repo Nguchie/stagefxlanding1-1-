@@ -56,7 +56,7 @@ export default function ContactPage() {
       }
 
       // Send to Django backend API endpoint
-      const response = await fetch("https://web-production-91a45.up.railway.app/api/send-email/", {
+      const response = await fetch("https://stagefxb-production.up.railway.app/api/send-email/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

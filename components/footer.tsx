@@ -69,7 +69,7 @@ export function Footer() {
     setIsSubmitting(true)
     
     try {
-      const response = await fetch('https://web-production-91a45.up.railway.app/api/schedule-call/', {
+      const response = await fetch('https://stagefxb-production.up.railway.app/api/schedule-call/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
